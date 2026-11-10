@@ -1,0 +1,58 @@
+You are a world-class product designer, data-visualisation engineer and FP&A lead in one person. Build the most beautiful and capable CFO dashboard you can. Treat this as a showcase piece: it should feel like a premium product, not a template.
+
+GOAL
+"CHRIS ANALYTICS: a CFO command centre for a fictional mid-size company, Halvorsen Components BV (EUR, FY2026, 12 months of actuals and an 18-month forecast). In 10 seconds the CFO should know: how we are doing, why, what happens next, and what to decide.
+
+ONE COHERENT FINANCIAL MODEL (non-negotiable)
+* Build a single driver-based model in JavaScript first, then draw everything from it. No number may be typed into the UI.
+* Drivers: volume by product line (3 lines), price, mix, FX (EUR/USD), COGS per unit, headcount and cost per FTE, opex by department, DSO, DPO, DIO, capex, debt and interest.
+* The P&L, balance sheet and cash flow must reconcile every month: balance sheet balances, closing cash = opening cash + cash flow, EBITDA to cash bridge ties out.
+* Add a visible "Integrity" badge that runs these checks live and shows a green tick, or the exact failing check in red.
+
+WHAT'S ON SCREEN
+1. Cinematic opening (under 2.5 seconds, skippable with any key): the company name resolves out of a particle field, then the dashboard assembles panel by panel while the headline numbers count up.
+2. Hero strip: Revenue, EBITDA margin, Free cash flow, Cash runway, Net debt/EBITDA. Each tile has a sparkline, a delta chip vs budget and vs last year, and a one-line "why" written from the model (for example "Mix shift to Line B added EUR 0.4M").
+3. Profit bridge: an animated waterfall from budget EBITDA to actual EBITDA (volume, price, mix, FX, COGS, opex). The bars fall into place in sequence.
+4. Cash river: a flowing Sankey of cash in and cash out for the selected period, with particles moving along the flows at a speed proportional to the amount.
+5. 13-week cash forecast with a minimum-cash line. Weeks below the line glow red.
+6. Scenario cockpit: sliders for volume, price, FX, hiring and DSO. Moving a slider recalculates the ENTIRE model in real time, and every chart morphs smoothly to its new values (interpolated, never redrawn from scratch). Save up to 3 scenarios and compare them side by side.
+7. Monte Carlo fan chart: run 1,000 simulations of cash on demand. Show P10, P50 and P90 bands and the probability of breaching the minimum cash floor, with the bands growing outward as runs complete.
+8. Variance heatmap: department by month, budget variance %. Click any cell to drill down into accounts, with a smooth zoom transition.
+9. Narrative card: an auto-written CFO briefing (3 bullets: what happened, why, what to decide). It must regenerate from the model whenever a slider or filter changes.
+10. Command palette (Cmd/Ctrl+K): jump to any panel, run scenarios ("price +3%"), switch period, toggle themes.
+
+HOW IT LOOKS
+* Mood: calm, expensive, editorial. Think a private bank's annual report crossed with a flight deck.
+* Dark theme: background #070b16, panels #0e1526 with a subtle glass effect and a 1px inner highlight. Text #eef2fb, muted text #7d89a6.
+* Accents: gold #e3b55b for the hero, mint #4fd1a5 for good, coral #ff6b81 for bad, periwinkle #7aa2ff for neutral data.
+* Typography: a refined serif for headings, a clean sans for labels, tabular monospaced figures for every number.
+* Generous whitespace, an 8px spacing grid, consistent radii, no chart junk, every axis honest (bars start at zero).
+* Add a light "Board paper" theme toggle that re-skins everything with a smooth cross-fade.
+
+MOTION SYSTEM (where it should shine)
+* Define motion tokens (durations and easings) and use them everywhere, so the motion feels like one language.
+* Motion explains the data: numbers roll with tabular digits, bars grow from their baseline, lines draw on, and scenario changes morph shapes.
+* Subtle ambient life: a slow gradient drift behind the hero and a soft pulse on live values, never distracting.
+* Micro-interactions: magnetic hover on tiles, tooltips that follow the cursor smoothly, and a satisfying press state on buttons.
+* 60 fps target. Use requestAnimationFrame, canvas for particles and SVG for charts.
+* Respect prefers-reduced-motion: swap all motion for instant or fade-only states.
+
+HOW IT BEHAVES
+* Period switch (MTD / QTD / YTD / Rolling 12) recalculates everything.
+* Every data point has a tooltip with the value, the comparison and the driver behind it.
+* Keyboard first: arrow keys move between panels, Enter drills in, Esc goes back.
+* Responsive: a full cockpit on desktop, and on mobile a vertical story the CFO can swipe through.
+* Accessible: WCAG AA contrast, focus rings, aria labels on charts, and a "View as table" toggle for every chart.
+
+DELIVERABLE
+* One self-contained HTML file: vanilla JavaScript, inline SVG and canvas, no external libraries, no build step, works offline.
+* Clean, commented code: the model, the motion tokens and each panel in clearly separated sections.
+* Realistic, internally consistent sample data, labelled "Fictional data".
+
+BEFORE YOU FINISH, CHECK YOUR OWN WORK
+1. Do all integrity checks pass at default settings and after extreme slider moves?
+2. Does every number on screen come from the model?
+3. Does the narrative card change when the numbers change?
+4. Does anything overlap, clip or jitter at 1440px, 1024px and 390px wide?
+5. Is reduced-motion fully respected?
+Fix anything that fails, then deliver. After the file, list the 5 details you are proudest of and the 3 things you would add next.
